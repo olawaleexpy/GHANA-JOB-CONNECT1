@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Find genuine jobs, internships and apprenticeships across all 16 regions of Ghana.">
+<title>GHANA JOB CONNECT | Find Your Opportunity</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f8f7;
+  color: #18352f;
+}
+
+header {
+  background: #103c32;
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 14px;
+}
+
+.hero {
+  background: linear-gradient(135deg,#103c32,#167b60);
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 16px;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.search-box {
+  background: white;
+  padding: 12px;
+  border-radius: 10px;
+  max-width: 650px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.search-box input,
+.search-box select {
+  flex: 1;
+  min-width: 150px;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+button {
+  background: #e9a72c;
+  color: #18352f;
+  border: none;
+  border-radius: 6px;
+  padding: 13px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.section {
+  padding: 50px 6%;
+  text-align: center;
+}
+
+.section h2 {
+  margin-bottom: 12px;
+  font-size: 27px;
+}
+
+.subtitle {
+  color: #66756f;
+  margin-bottom: 30px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 15px;
+}
+
+.category {
+  background: white;
+  padding: 25px 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px #0000000d;
+  font-weight: bold;
+}
+
+.category span {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 18px;
+}
+
+.step {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.step h3 {
+  margin: 12px 0;
+}
+
+.callout {
+  background: #e2f1eb;
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.callout h2 {
+  margin-bottom: 15px;
+}
+
+.callout p {
+  margin-bottom: 20px;
+}
+
+footer {
+  background: #103c32;
+  color: white;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+footer p {
+  margin: 8px;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav a {
+    margin: 0 8px 0 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🇬🇭 GHANA JOB CONNECT</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#jobs">Jobs</a>
+    <a href="#how">How it works</a>
+    <a href="#employers">Employers</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Find Your Next Opportunity</h1>
+
+  <p>
+    Discover jobs, internships and apprenticeships
+    across all 16 regions of Ghana.
+  </p>
+
+  <div class="search-box">
+    <input
+      type="text"
+      id="keyword"
+      placeholder="Job title or skill"
+    >
+
+    <select id="region">
+      <option value="">All regions</option>
+      <option>Greater Accra</option>
+      <option>Ashanti</option>
+      <option>Western</option>
+      <option>Central</option>
+      <option>Eastern</option>
+      <option>Volta</option>
+      <option>Northern</option>
+      <option>Upper East</option>
+      <option>Upper West</option>
+      <option>Bono</option>
+      <option>Bono East</option>
+      <option>Ahafo</option>
+      <option>Western North</option>
+      <option>Oti</option>
+      <option>North East</option>
+      <option>Savannah</option>
+    </select>
+
+    <button onclick="searchJobs()">Search Jobs</button>
+  </div>
+</section>
+
+<section class="section" id="jobs">
+  <h2>Explore Job Categories</h2>
+  <p class="subtitle">
+    Opportunities for different skills and qualifications.
+  </p>
+
+  <div class="categories">
+    <div class="category"><span>💼</span>Administration</div>
+    <div class="category"><span>💻</span>Technology</div>
+    <div class="category"><span>🏨</span>Hospitality</div>
+    <div class="category"><span>🚚</span>Driving & Logistics</div>
+    <div class="category"><span>📊</span>Accounting</div>
+    <div class="category"><span>🌾</span>Agriculture</div>
+    <div class="category"><span>🏗️</span>Construction</div>
+    <div class="category"><span>📢</span>Sales & Marketing</div>
+  </div>
+
+  <p id="searchMessage" style="margin-top:25px;color:#167b60"></p>
+</section>
+
+<section class="section" id="how">
+  <h2>How It Works</h2>
+  <p class="subtitle">Getting started is simple.</p>
+
+  <div class="steps">
+    <div class="step">
+      <span>👤</span>
+      <h3>Create an Account</h3>
+      <p>Register as a job seeker for free.</p>
+    </div>
+
+    <div class="step">
+      <span>🔎</span>
+      <h3>Find Opportunities</h3>
+      <p>Explore jobs that match your skills.</p>
+    </div>
+
+    <div class="step">
+      <span>📨</span>
+      <h3>Apply for Jobs</h3>
+      <p>Submit applications to employers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="callout" id="employers">
+  <h2>Are You an Employer?</h2>
+
+  <p>
+    Connect with qualified job seekers
+    and find the right people for your business.
+  </p>
+
+  <button onclick="alert('Employer registration will be available soon.')">
+    Register Your Business
+  </button>
+</section>
+
+<footer>
+  <h3>GHANA JOB CONNECT</h3>
+  <p>Connecting People to Opportunities.</p>
+  <p>Serving all 16 regions of Ghana.</p>
+  <p>© 2026 GHANA JOB CONNECT</p>
+</footer>
+
+<script>
+function searchJobs() {
+  const keyword =
+    document.getElementById("keyword").value.trim();
+
+  const region =
+    document.getElementById("region").value;
+
+  const message =
+    document.getElementById("searchMessage");
+
+  if (!keyword && !region) {
+    message.textContent =
+      "Enter a job title or select a region to search.";
+    return;
+  }
+
+  message.textContent =
+    "Job search will become available when our job database is connected.";
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Find genuine jobs, internships and apprenticeships across all 16 regions of Ghana.">
+<title>GHANA JOB CONNECT | Find Your Opportunity</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f8f7;
+  color: #18352f;
+}
+
+header {
+  background: #103c32;
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 14px;
+}
+
+.hero {
+  background: linear-gradient(135deg,#103c32,#167b60);
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 16px;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.search-box {
+  background: white;
+  padding: 12px;
+  border-radius: 10px;
+  max-width: 650px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.search-box input,
+.search-box select {
+  flex: 1;
+  min-width: 150px;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+button {
+  background: #e9a72c;
+  color: #18352f;
+  border: none;
+  border-radius: 6px;
+  padding: 13px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.section {
+  padding: 50px 6%;
+  text-align: center;
+}
+
+.section h2 {
+  margin-bottom: 12px;
+  font-size: 27px;
+}
+
+.subtitle {
+  color: #66756f;
+  margin-bottom: 30px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 15px;
+}
+
+.category {
+  background: white;
+  padding: 25px 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px #0000000d;
+  font-weight: bold;
+}
+
+.category span {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 18px;
+}
+
+.step {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.step h3 {
+  margin: 12px 0;
+}
+
+.callout {
+  background: #e2f1eb;
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.callout h2 {
+  margin-bottom: 15px;
+}
+
+.callout p {
+  margin-bottom: 20px;
+}
+
+footer {
+  background: #103c32;
+  color: white;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+footer p {
+  margin: 8px;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav a {
+    margin: 0 8px 0 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🇬🇭 GHANA JOB CONNECT</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#jobs">Jobs</a>
+    <a href="#how">How it works</a>
+    <a href="#employers">Employers</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Find Your Next Opportunity</h1>
+
+  <p>
+    Discover jobs, internships and apprenticeships
+    across all 16 regions of Ghana.
+  </p>
+
+  <div class="search-box">
+    <input
+      type="text"
+      id="keyword"
+      placeholder="Job title or skill"
+    >
+
+    <select id="region">
+      <option value="">All regions</option>
+      <option>Greater Accra</option>
+      <option>Ashanti</option>
+      <option>Western</option>
+      <option>Central</option>
+      <option>Eastern</option>
+      <option>Volta</option>
+      <option>Northern</option>
+      <option>Upper East</option>
+      <option>Upper West</option>
+      <option>Bono</option>
+      <option>Bono East</option>
+      <option>Ahafo</option>
+      <option>Western North</option>
+      <option>Oti</option>
+      <option>North East</option>
+      <option>Savannah</option>
+    </select>
+
+    <button onclick="searchJobs()">Search Jobs</button>
+  </div>
+</section>
+
+<section class="section" id="jobs">
+  <h2>Explore Job Categories</h2>
+  <p class="subtitle">
+    Opportunities for different skills and qualifications.
+  </p>
+
+  <div class="categories">
+    <div class="category"><span>💼</span>Administration</div>
+    <div class="category"><span>💻</span>Technology</div>
+    <div class="category"><span>🏨</span>Hospitality</div>
+    <div class="category"><span>🚚</span>Driving & Logistics</div>
+    <div class="category"><span>📊</span>Accounting</div>
+    <div class="category"><span>🌾</span>Agriculture</div>
+    <div class="category"><span>🏗️</span>Construction</div>
+    <div class="category"><span>📢</span>Sales & Marketing</div>
+  </div>
+
+  <p id="searchMessage" style="margin-top:25px;color:#167b60"></p>
+</section>
+
+<section class="section" id="how">
+  <h2>How It Works</h2>
+  <p class="subtitle">Getting started is simple.</p>
+
+  <div class="steps">
+    <div class="step">
+      <span>👤</span>
+      <h3>Create an Account</h3>
+      <p>Register as a job seeker for free.</p>
+    </div>
+
+    <div class="step">
+      <span>🔎</span>
+      <h3>Find Opportunities</h3>
+      <p>Explore jobs that match your skills.</p>
+    </div>
+
+    <div class="step">
+      <span>📨</span>
+      <h3>Apply for Jobs</h3>
+      <p>Submit applications to employers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="callout" id="employers">
+  <h2>Are You an Employer?</h2>
+
+  <p>
+    Connect with qualified job seekers
+    and find the right people for your business.
+  </p>
+
+  <button onclick="alert('Employer registration will be available soon.')">
+    Register Your Business
+  </button>
+</section>
+
+<footer>
+  <h3>GHANA JOB CONNECT</h3>
+  <p>Connecting People to Opportunities.</p>
+  <p>Serving all 16 regions of Ghana.</p>
+  <p>© 2026 GHANA JOB CONNECT</p>
+</footer>
+
+<script>
+function searchJobs() {
+  const keyword =
+    document.getElementById("keyword").value.trim();
+
+  const region =
+    document.getElementById("region").value;
+
+  const message =
+    document.getElementById("searchMessage");
+
+  if (!keyword && !region) {
+    message.textContent =
+      "Enter a job title or select a region to search.";
+    return;
+  }
+
+  message.textContent =
+    "Job search will become available when our job database is connected.";
+}
+</script>
+
+</body>
+</html>
